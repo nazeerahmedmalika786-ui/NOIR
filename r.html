@@ -1,0 +1,2668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOIR — The Art of Dining</title>
+  <meta name="description" content="NOIR: An extraordinary fine dining experience where every bite tells a story. Reserve your table and discover culinary excellence.">
+
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=75">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --midnight: #111111;
+      --midnight-soft: #1a1a1a;
+      --ivory: #F5F0E8;
+      --ivory-soft: #faf7f1;
+      --gold: #C5A46D;
+      --gold-light: #d9c194;
+      --brown: #30251E;
+      --white: #FFFFFF;
+      --text-muted: #8a8478;
+      --font-head: 'Cormorant Garamond', serif;
+      --font-body: 'DM Sans', sans-serif;
+      --shadow-lux: 0 30px 70px -25px rgba(0,0,0,0.45);
+      --shadow-soft: 0 12px 34px -14px rgba(0,0,0,0.22);
+      --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --radius-lg: 4px;
+      --radius-md: 2px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--ivory);
+      color: var(--midnight);
+      line-height: 1.75;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-weight: 300;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-head);
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--midnight);
+      letter-spacing: -0.01em;
+    }
+
+    a { text-decoration: none; color: inherit; transition: color 0.3s var(--ease); }
+    img { max-width: 100%; display: block; }
+    ::selection { background: var(--gold); color: var(--midnight); }
+
+    /* ===== UTILITIES ===== */
+    .container-lux { max-width: 1440px; margin: 0 auto; padding: 0 40px; }
+    .section-pad { padding: 140px 0; }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+    .eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin-right: 14px;
+    }
+    .eyebrow.no-line::before { display: none; }
+    .section-title {
+      font-size: clamp(2.4rem, 5vw, 4.4rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+    }
+    .section-title em { font-style: italic; color: var(--gold); font-weight: 300; }
+    .section-sub {
+      color: var(--text-muted);
+      font-weight: 300;
+      max-width: 540px;
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+    .divider-gold {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 28px 0;
+      display: block;
+    }
+    .divider-gold.center { margin-left: auto; margin-right: auto; }
+    .bg-ivory { background: var(--ivory); }
+    .bg-ivory-soft { background: var(--ivory-soft); }
+    .bg-midnight { background: var(--midnight); color: var(--ivory); }
+    .bg-midnight h1, .bg-midnight h2, .bg-midnight h3 { color: var(--ivory); }
+    .bg-brown { background: var(--brown); color: var(--ivory); }
+    .bg-brown h1, .bg-brown h2, .bg-brown h3 { color: var(--ivory); }
+    .text-gold { color: var(--gold); }
+    .text-ivory { color: var(--ivory); }
+
+    /* ===== PRELOADER ===== */
+    .preloader {
+      position: fixed; inset: 0; z-index: 10000;
+      background: var(--midnight);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      transition: opacity 0.9s var(--ease), visibility 0.9s;
+    }
+    .preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .preloader .pl-logo {
+      font-family: var(--font-head);
+      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      letter-spacing: 0.4em;
+      color: var(--ivory);
+      font-weight: 300;
+      padding-left: 0.4em;
+    }
+    .preloader .pl-logo span { color: var(--gold); }
+    .pl-line { width: 60px; height: 1px; background: var(--gold); margin-top: 30px; opacity: 0.6; }
+    .pl-sub {
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      opacity: 0.4;
+      margin-top: 20px;
+    }
+
+    /* ===== NAVBAR ===== */
+    .noir-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 28px 0;
+      transition: background 0.5s var(--ease), padding 0.5s var(--ease), box-shadow 0.5s;
+      background: transparent;
+    }
+    .noir-nav.scrolled {
+      background: rgba(17,17,17,0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 16px 0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .noir-nav-inner {
+      max-width: 1440px; margin: 0 auto; padding: 0 40px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .noir-logo {
+      font-family: var(--font-head);
+      font-size: 1.6rem;
+      letter-spacing: 0.35em;
+      color: var(--ivory);
+      font-weight: 300;
+      padding-left: 0.35em;
+    }
+    .noir-logo span { color: var(--gold); }
+    .noir-links {
+      display: flex; align-items: center; gap: 42px;
+      list-style: none; margin: 0; padding: 0;
+    }
+    .noir-links a {
+      color: rgba(255,255,255,0.82);
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 400;
+      position: relative;
+      padding-bottom: 6px;
+    }
+    .noir-links a::after {
+      content: '';
+      position: absolute; left: 0; bottom: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.4s var(--ease);
+    }
+    .noir-links a:hover { color: var(--gold); }
+    .noir-links a:hover::after { width: 100%; }
+    .noir-cta {
+      background: transparent;
+      color: var(--gold) !important;
+      padding: 12px 26px;
+      border: 1px solid var(--gold);
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: all 0.4s var(--ease);
+      white-space: nowrap;
+    }
+    .noir-cta:hover {
+      background: var(--gold);
+      color: var(--midnight) !important;
+    }
+    .noir-hamburger {
+      display: none; background: none; border: none;
+      flex-direction: column; gap: 6px; cursor: pointer; padding: 6px; z-index: 1100;
+    }
+    .noir-hamburger span {
+      width: 28px; height: 1px;
+      background: var(--ivory);
+      display: block;
+      transition: transform 0.4s var(--ease), opacity 0.4s;
+    }
+    .noir-hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .noir-hamburger.active span:nth-child(2) { opacity: 0; }
+    .noir-hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .noir-mobile-menu {
+      position: fixed; inset: 0; z-index: 1050;
+      background: var(--midnight);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 32px;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.5s var(--ease), visibility 0.5s;
+    }
+    .noir-mobile-menu.open { opacity: 1; visibility: visible; }
+    .noir-mobile-menu a {
+      color: var(--ivory);
+      font-family: var(--font-head);
+      font-size: 2rem;
+      letter-spacing: 0.1em;
+      font-weight: 300;
+    }
+    .noir-mobile-menu a:hover { color: var(--gold); }
+    .noir-mobile-menu .close-m {
+      position: absolute; top: 28px; right: 40px;
+      background: none; border: none; color: var(--ivory);
+      font-size: 2.2rem; line-height: 1; cursor: pointer;
+      font-family: var(--font-head);
+    }
+
+    @media (max-width: 991px) {
+      .noir-links, .noir-cta.desk { display: none; }
+      .noir-hamburger { display: flex; }
+    }
+
+    /* ===== HERO ===== */
+    .noir-hero {
+      position: relative;
+      height: 100vh;
+      min-height: 720px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .noir-hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('./image/1.avif');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.15);
+      transition: transform 10s var(--ease);
+    }
+    .noir-hero-bg.zoomed { transform: scale(1); }
+    .noir-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.45) 50%, rgba(0,0,0,0.82) 100%);
+    }
+    .noir-hero-content {
+      position: relative; z-index: 3;
+      max-width: 1100px;
+      padding: 120px 0;
+    }
+    .noir-hero-tag {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+    .noir-hero h1 {
+      font-size: clamp(3.4rem, 8vw, 7rem);
+      color: var(--ivory);
+      font-weight: 300;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      margin-bottom: 36px;
+    }
+    .noir-hero h1 .line {
+      display: block;
+      overflow: hidden;
+    }
+    .noir-hero h1 .line span { display: inline-block; }
+    .noir-hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 300;
+    }
+    .noir-hero-sub {
+      color: rgba(245,240,232,0.78);
+      font-size: 1.02rem;
+      max-width: 500px;
+      font-weight: 300;
+      line-height: 1.85;
+      margin-bottom: 48px;
+    }
+    .noir-hero-btns {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .btn-noir {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 40px;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.4s var(--ease);
+    }
+    .btn-noir-gold {
+      background: var(--gold);
+      color: var(--midnight);
+    }
+    .btn-noir-gold:hover {
+      background: transparent;
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+    .btn-noir-outline {
+      background: transparent;
+      color: var(--ivory);
+      border-color: rgba(245,240,232,0.35);
+    }
+    .btn-noir-outline:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .hero-badge {
+      position: absolute;
+      z-index: 3;
+      right: 8%;
+      top: 30%;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--gold);
+      font-family: var(--font-head);
+      font-size: 0.85rem;
+      font-style: italic;
+      line-height: 1.3;
+      padding: 16px;
+      background: rgba(17,17,17,0.35);
+      backdrop-filter: blur(6px);
+      animation: floatY 5s ease-in-out infinite;
+    }
+    .hero-badge::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(197,164,109,0.35);
+    }
+    .hero-badge .badge-star {
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+      font-style: normal;
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+    }
+
+    .hero-meta {
+      position: absolute;
+      left: 40px;
+      bottom: 40px;
+      z-index: 3;
+      color: rgba(245,240,232,0.6);
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-weight: 400;
+      line-height: 2.2;
+    }
+    .hero-meta .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-meta .meta-item i { color: var(--gold); font-size: 0.9rem; }
+
+    .scroll-ind {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: rgba(245,240,232,0.55);
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+    }
+    .scroll-ind .bar {
+      width: 1px;
+      height: 56px;
+      background: rgba(245,240,232,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .scroll-ind .bar::after {
+      content: '';
+      position: absolute;
+      top: -50%; left: 0;
+      width: 100%; height: 50%;
+      background: var(--gold);
+      animation: sd 2.4s var(--ease) infinite;
+    }
+    @keyframes sd {
+      0% { top: -50%; }
+      100% { top: 110%; }
+    }
+
+    @media (max-width: 991px) {
+      .hero-badge { width: 110px; height: 110px; font-size: 0.7rem; right: 5%; top: 22%; }
+      .hero-meta { left: 20px; bottom: 20px; font-size: 0.6rem; }
+    }
+    @media (max-width: 767px) {
+      .noir-hero h1 { font-size: clamp(2.6rem, 10vw, 4rem); }
+      .hero-badge { display: none; }
+      .scroll-ind { display: none; }
+      .noir-hero-btns { flex-direction: column; }
+      .btn-noir { width: 100%; justify-content: center; }
+      .hero-meta { display: none; }
+    }
+
+    /* ===== PHILOSOPHY ===== */
+    .philo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .philo-imgs {
+      position: relative;
+      padding-bottom: 80px;
+      padding-right: 40px;
+    }
+    .philo-img-main {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lux);
+    }
+    .philo-img-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 4/5;
+    }
+    .philo-img-secondary {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 55%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 8px solid var(--ivory);
+      box-shadow: var(--shadow-lux);
+    }
+    .philo-img-secondary img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 1;
+    }
+    .philo-content .section-title { max-width: 500px; }
+    .philo-content p { margin-top: 24px; }
+
+    @media (max-width: 991px) {
+      .philo-grid { grid-template-columns: 1fr; gap: 60px; }
+      .philo-imgs { padding-bottom: 60px; padding-right: 30px; }
+    }
+
+    /* ===== SIGNATURE DISHES ===== */
+    .dish-card {
+      background: var(--white);
+      overflow: hidden;
+      transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      border: 1px solid rgba(197,164,109,0.15);
+    }
+    .dish-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lux);
+      border-color: rgba(197,164,109,0.4);
+    }
+    .dish-img-wrap {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .dish-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s var(--ease);
+    }
+    .dish-card:hover .dish-img-wrap img { transform: scale(1.08); }
+    .dish-badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      background: rgba(17,17,17,0.85);
+      backdrop-filter: blur(8px);
+      color: var(--gold);
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      font-weight: 500;
+      z-index: 2;
+    }
+    .dish-body {
+      padding: 30px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .dish-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    .dish-name {
+      font-family: var(--font-head);
+      font-size: 1.45rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .dish-price {
+      font-family: var(--font-head);
+      font-size: 1.35rem;
+      color: var(--gold);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .dish-desc {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.75;
+      margin-bottom: 22px;
+      flex: 1;
+      font-weight: 300;
+    }
+    .dish-view {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      color: var(--midnight);
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 500;
+      padding: 10px 0;
+      cursor: pointer;
+      transition: all 0.35s var(--ease);
+      border-bottom: 1px solid transparent;
+      align-self: flex-start;
+    }
+    .dish-view:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+      gap: 12px;
+    }
+
+    .menu-tools {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+    .menu-search {
+      border: 1px solid rgba(197,164,109,0.3);
+      background: transparent;
+      padding: 12px 24px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      min-width: 260px;
+      color: var(--midnight);
+      transition: border-color 0.3s;
+    }
+    .menu-search:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    .filter-pill {
+      background: transparent;
+      border: 1px solid rgba(197,164,109,0.25);
+      color: var(--midnight);
+      padding: 11px 22px;
+      font-family: var(--font-body);
+      font-size: 0.66rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.35s var(--ease);
+    }
+    .filter-pill:hover { border-color: var(--gold); color: var(--gold); }
+    .filter-pill.active {
+      background: var(--midnight);
+      color: var(--ivory);
+      border-color: var(--midnight);
+    }
+
+    /* ===== STORY ===== */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .story-img {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lux);
+      position: relative;
+    }
+    .story-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 4/5;
+    }
+    .story-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px 32px;
+      margin-top: 52px;
+    }
+    .story-stat .num {
+      font-family: var(--font-head);
+      font-size: clamp(2.2rem, 3.4vw, 3.2rem);
+      color: var(--gold);
+      line-height: 1;
+      font-weight: 400;
+    }
+    .story-stat .lab {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 14px;
+      font-weight: 400;
+    }
+    @media (max-width: 991px) { .story-grid { grid-template-columns: 1fr; gap: 60px; } }
+
+    /* ===== EXPERIENCE ===== */
+    .exp-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+      display: block;
+    }
+    .exp-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.1s var(--ease);
+    }
+    .exp-card:hover img { transform: scale(1.1); }
+    .exp-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.85) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 36px 32px;
+      z-index: 1;
+    }
+    .exp-number {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      font-family: var(--font-head);
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-style: italic;
+      letter-spacing: 0.1em;
+    }
+    .exp-name {
+      font-family: var(--font-head);
+      font-size: 1.8rem;
+      color: var(--ivory);
+      font-weight: 400;
+      margin-bottom: 8px;
+      transition: color 0.3s;
+    }
+    .exp-desc {
+      color: rgba(245,240,232,0.7);
+      font-size: 0.85rem;
+      font-weight: 300;
+      margin-bottom: 20px;
+      line-height: 1.65;
+    }
+    .exp-cta {
+      color: var(--gold);
+      font-family: var(--font-body);
+      font-size: 0.64rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: all 0.5s var(--ease);
+    }
+    .exp-card:hover .exp-cta { opacity: 1; transform: translateX(0); }
+
+    /* ===== CHEF ===== */
+    .chef-section {
+      position: relative;
+      min-height: 720px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .chef-bg {
+      position: absolute;
+      inset: -16% 0;
+      background-image: url('./image/2.avif');
+      background-size: cover;
+      background-position: center;
+      will-change: transform;
+    }
+    .chef-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0.2) 100%);
+    }
+    .chef-content {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+      padding: 120px 0;
+    }
+    .chef-content h2 {
+      color: var(--ivory);
+      font-size: clamp(2.6rem, 5vw, 4.4rem);
+      font-weight: 300;
+      line-height: 1.02;
+      margin-bottom: 32px;
+    }
+    .chef-content h2 em { font-style: italic; color: var(--gold); }
+    .chef-content p {
+      color: rgba(245,240,232,0.78);
+      font-weight: 300;
+      margin-bottom: 36px;
+      line-height: 1.85;
+      font-size: 1rem;
+    }
+    .chef-meta {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 44px;
+      flex-wrap: wrap;
+    }
+    .chef-meta-item {
+      color: rgba(245,240,232,0.65);
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+    .chef-meta-item strong {
+      display: block;
+      color: var(--gold);
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      letter-spacing: 0;
+      text-transform: none;
+      font-weight: 400;
+      margin-top: 6px;
+    }
+
+    /* ===== AMBIENCE ===== */
+    .ambience-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 20px;
+    }
+    .ambience-item {
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .ambience-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1s var(--ease);
+    }
+    .ambience-item:hover img { transform: scale(1.06); }
+    .ambience-item.span-2 {
+      grid-column: span 2;
+    }
+    .ambience-item.tall {
+      grid-row: span 2;
+    }
+    .ambience-item .amb-label {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      color: var(--ivory);
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-weight: 500;
+      background: rgba(17,17,17,0.55);
+      backdrop-filter: blur(6px);
+      padding: 8px 16px;
+      z-index: 2;
+    }
+    @media (max-width: 767px) {
+      .ambience-grid { grid-template-columns: 1fr 1fr; }
+      .ambience-item.tall { grid-row: span 1; }
+      .ambience-item.span-2 { grid-column: span 2; }
+    }
+
+    /* ===== RESERVATION ===== */
+    .reservation-section {
+      background: var(--brown);
+      color: var(--ivory);
+      position: relative;
+      overflow: hidden;
+      padding: 140px 0;
+    }
+    .reservation-section::before {
+      content: 'NOIR';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-head);
+      font-size: 32rem;
+      color: rgba(197,164,109,0.03);
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      pointer-events: none;
+      white-space: nowrap;
+      line-height: 1;
+    }
+    .reservation-section .container-lux { position: relative; z-index: 2; }
+    .reservation-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 70px;
+    }
+    .reservation-head .eyebrow { color: var(--gold); }
+    .reservation-head .section-title {
+      color: var(--ivory);
+      font-weight: 300;
+    }
+    .reservation-head p {
+      color: rgba(245,240,232,0.7);
+      margin-top: 22px;
+      font-weight: 300;
+    }
+    .reservation-form {
+      max-width: 960px;
+      margin: 0 auto;
+      background: rgba(17,17,17,0.4);
+      padding: 60px 56px;
+      border: 1px solid rgba(197,164,109,0.2);
+      backdrop-filter: blur(6px);
+    }
+    .res-field {
+      margin-bottom: 26px;
+    }
+    .res-field label {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.66rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .res-field input,
+    .res-field select,
+    .res-field textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(245,240,232,0.2);
+      padding: 12px 0;
+      color: var(--ivory);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 300;
+      transition: border-color 0.3s;
+      border-radius: 0;
+    }
+    .res-field input:focus,
+    .res-field select:focus,
+    .res-field textarea:focus {
+      outline: none;
+      border-bottom-color: var(--gold);
+    }
+    .res-field input::placeholder,
+    .res-field textarea::placeholder {
+      color: rgba(245,240,232,0.35);
+      font-weight: 300;
+    }
+    .res-field select option {
+      background: var(--midnight);
+      color: var(--ivory);
+    }
+    .res-field textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    .res-field.error input,
+    .res-field.error select,
+    .res-field.error textarea {
+      border-bottom-color: #e57373;
+    }
+    .res-field .err-msg {
+      color: #e57373;
+      font-size: 0.72rem;
+      margin-top: 8px;
+      display: none;
+      font-family: var(--font-body);
+      letter-spacing: 0.02em;
+    }
+    .res-field.error .err-msg { display: block; }
+    .res-submit {
+      width: 100%;
+      background: var(--gold);
+      color: var(--midnight);
+      border: 1px solid var(--gold);
+      padding: 20px;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s var(--ease);
+      margin-top: 16px;
+    }
+    .res-submit:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+    .res-success {
+      text-align: center;
+      padding: 40px 20px;
+      display: none;
+    }
+    .res-success.show { display: block; }
+    .res-success-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      color: var(--gold);
+      font-size: 1.8rem;
+    }
+    .res-success h3 {
+      font-family: var(--font-head);
+      color: var(--ivory);
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 16px;
+    }
+    .res-success p {
+      color: rgba(245,240,232,0.7);
+      font-weight: 300;
+      max-width: 480px;
+      margin: 0 auto 30px;
+      line-height: 1.85;
+    }
+    .res-success-ref {
+      font-family: var(--font-head);
+      color: var(--gold);
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 30px;
+    }
+    @media (max-width: 767px) {
+      .reservation-form { padding: 40px 24px; }
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testi-section { position: relative; }
+    .testi-slider { max-width: 920px; margin: 0 auto; text-align: center; }
+    .testi-slide { display: none; }
+    .testi-slide.active { display: block; animation: fadeIn 0.6s var(--ease); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .testi-quote-mark {
+      font-family: var(--font-head);
+      font-size: 4rem;
+      color: var(--gold);
+      line-height: 0.8;
+      margin-bottom: 16px;
+      opacity: 0.6;
+    }
+    .testi-quote {
+      font-family: var(--font-head);
+      font-size: clamp(1.4rem, 2.6vw, 2rem);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--midnight);
+      margin-bottom: 36px;
+      letter-spacing: -0.01em;
+    }
+    .testi-stars {
+      color: var(--gold);
+      font-size: 0.95rem;
+      letter-spacing: 4px;
+      margin-bottom: 24px;
+    }
+    .testi-avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 18px;
+      border: 1px solid var(--gold);
+      padding: 3px;
+      background: var(--white);
+    }
+    .testi-name {
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--midnight);
+    }
+    .testi-role {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      margin-top: 6px;
+      font-weight: 300;
+    }
+    .testi-controls {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 52px;
+    }
+    .testi-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1px solid rgba(197,164,109,0.3);
+      background: transparent;
+      color: var(--midnight);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.4s var(--ease);
+    }
+    .testi-btn:hover {
+      background: var(--midnight);
+      color: var(--gold);
+      border-color: var(--midnight);
+    }
+
+    /* ===== EVENTS ===== */
+    .events-section {
+      position: relative;
+      padding: 140px 0;
+      overflow: hidden;
+      background: var(--midnight);
+      color: var(--ivory);
+    }
+    .events-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('./image/19.avif');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.18;
+    }
+    .events-section .container-lux { position: relative; z-index: 2; }
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin-top: 70px;
+    }
+    .event-item {
+      text-align: center;
+      padding: 44px 24px;
+      border: 1px solid rgba(197,164,109,0.2);
+      transition: all 0.5s var(--ease);
+      cursor: pointer;
+    }
+    .event-item:hover {
+      border-color: var(--gold);
+      background: rgba(197,164,109,0.06);
+      transform: translateY(-6px);
+    }
+    .event-icon {
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 22px;
+    }
+    .event-name {
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      color: var(--ivory);
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+    .event-desc {
+      color: rgba(245,240,232,0.65);
+      font-size: 0.85rem;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    @media (max-width: 991px) { .events-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 575px) { .events-grid { grid-template-columns: 1fr; } }
+
+    /* ===== INSTAGRAM ===== */
+    .insta-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+    }
+    .insta-item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1;
+      cursor: pointer;
+    }
+    .insta-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s var(--ease);
+    }
+    .insta-item:hover img { transform: scale(1.1); }
+    .insta-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(197,164,109,0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--midnight);
+      font-size: 1.4rem;
+      opacity: 0;
+      transition: opacity 0.4s var(--ease);
+    }
+    .insta-item:hover .insta-overlay { opacity: 1; }
+    @media (max-width: 991px) { .insta-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    /* ===== CONTACT ===== */
+    .contact-section { padding: 140px 0; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .contact-info-block {
+      margin-bottom: 36px;
+    }
+    .contact-info-block .label {
+      font-family: var(--font-body);
+      font-size: 0.66rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .contact-info-block .value {
+      font-family: var(--font-head);
+      font-size: 1.3rem;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--midnight);
+    }
+    .contact-info-block .value small {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 4px;
+    }
+    .map-embed {
+      height: 340px;
+      background-image: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=70');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      border: 1px solid rgba(197,164,109,0.2);
+    }
+    .map-embed::after {
+      content: 'GOOGLE MAPS EMBED PLACEHOLDER';
+      position: absolute;
+      inset: 0;
+      background: rgba(17,17,17,0.6);
+      color: var(--ivory);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-body);
+      font-size: 0.66rem;
+      letter-spacing: 0.3em;
+      font-weight: 500;
+    }
+    @media (max-width: 991px) { .contact-grid { grid-template-columns: 1fr; gap: 50px; } }
+
+    /* ===== NEWSLETTER ===== */
+    .newsletter-section {
+      background: var(--brown);
+      color: var(--ivory);
+      padding: 120px 0;
+      text-align: center;
+    }
+    .newsletter-section .section-title { color: var(--ivory); font-weight: 300; }
+    .newsletter-section p {
+      color: rgba(245,240,232,0.68);
+      max-width: 520px;
+      margin: 24px auto 44px;
+      font-weight: 300;
+    }
+    .newsletter-form {
+      display: flex;
+      max-width: 540px;
+      margin: 0 auto;
+      gap: 0;
+      border-bottom: 1px solid rgba(245,240,232,0.3);
+      padding-bottom: 4px;
+    }
+    .newsletter-form input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--ivory);
+      padding: 14px 6px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 300;
+    }
+    .newsletter-form input:focus { outline: none; }
+    .newsletter-form input::placeholder { color: rgba(245,240,232,0.4); }
+    .newsletter-form button {
+      background: transparent;
+      border: none;
+      color: var(--gold);
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 14px 20px;
+      transition: color 0.3s;
+    }
+    .newsletter-form button:hover { color: var(--ivory); }
+    .newsletter-feedback {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      min-height: 22px;
+    }
+
+    /* ===== FOOTER ===== */
+    .noir-footer {
+      background: var(--midnight);
+      color: rgba(245,240,232,0.6);
+      padding: 100px 0 40px;
+    }
+    .footer-logo {
+      font-family: var(--font-head);
+      font-size: 1.6rem;
+      letter-spacing: 0.35em;
+      color: var(--ivory);
+      font-weight: 300;
+      padding-left: 0.35em;
+      margin-bottom: 26px;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-desc {
+      font-size: 0.86rem;
+      font-weight: 300;
+      line-height: 1.9;
+      max-width: 320px;
+      color: rgba(245,240,232,0.55);
+    }
+    .footer h6 {
+      font-family: var(--font-body);
+      font-size: 0.66rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 26px;
+    }
+    .footer-links { list-style: none; padding: 0; }
+    .footer-links li { margin-bottom: 14px; }
+    .footer-links a {
+      color: rgba(245,240,232,0.6);
+      font-size: 0.85rem;
+      font-weight: 300;
+      transition: all 0.3s var(--ease);
+    }
+    .footer-links a:hover { color: var(--gold); padding-left: 6px; }
+    .footer-hours {
+      font-size: 0.85rem;
+      font-weight: 300;
+      line-height: 2;
+      color: rgba(245,240,232,0.55);
+    }
+    .footer-hours strong {
+      color: var(--ivory);
+      font-weight: 400;
+    }
+    .footer-social {
+      display: flex;
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .footer-social a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(245,240,232,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(245,240,232,0.6);
+      font-size: 0.9rem;
+      transition: all 0.35s var(--ease);
+    }
+    .footer-social a:hover {
+      background: var(--gold);
+      color: var(--midnight);
+      border-color: var(--gold);
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(245,240,232,0.1);
+      margin-top: 70px;
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.76rem;
+      color: rgba(245,240,232,0.35);
+      font-weight: 300;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== DISH MODAL ===== */
+    .dish-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s var(--ease), visibility 0.4s;
+      background: rgba(17,17,17,0.85);
+      backdrop-filter: blur(8px);
+      overflow-y: auto;
+    }
+    .dish-modal.open { opacity: 1; visibility: visible; }
+    .dish-modal-box {
+      background: var(--ivory);
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      box-shadow: var(--shadow-lux);
+      transform: scale(0.96) translateY(20px);
+      transition: transform 0.5s var(--ease);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .dish-modal.open .dish-modal-box { transform: scale(1) translateY(0); }
+    .dish-modal-img {
+      position: relative;
+      min-height: 400px;
+    }
+    .dish-modal-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+    .dish-modal-body {
+      padding: 52px 48px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .dish-modal-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--midnight);
+      line-height: 1;
+      font-family: var(--font-head);
+      z-index: 3;
+    }
+    .dish-modal-badge {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .dish-modal-name {
+      font-family: var(--font-head);
+      font-size: 2.2rem;
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+    .dish-modal-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 28px;
+    }
+    .dish-modal-ingredients {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 32px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(197,164,109,0.2);
+    }
+    .dish-modal-ingredients strong {
+      color: var(--midnight);
+      display: block;
+      font-weight: 600;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: var(--gold);
+    }
+    .dish-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 24px;
+      border-top: 1px solid rgba(197,164,109,0.2);
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .dish-modal-price {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      color: var(--midnight);
+      font-weight: 500;
+    }
+    .dish-modal-price small {
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: block;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    @media (max-width: 767px) {
+      .dish-modal-box { grid-template-columns: 1fr; }
+      .dish-modal-img { min-height: 260px; }
+      .dish-modal-body { padding: 36px 28px; }
+      .dish-modal-name { font-size: 1.7rem; }
+    }
+
+    /* ===== BACK TO TOP ===== */
+    .back-top {
+      position: fixed;
+      bottom: 36px;
+      right: 36px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--midnight);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      z-index: 900;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s var(--ease);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .back-top.show { opacity: 1; visibility: visible; }
+    .back-top:hover {
+      background: var(--gold);
+      color: var(--midnight);
+      transform: translateY(-4px);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1199px) {
+      .section-pad { padding: 110px 0; }
+      .container-lux { padding: 0 32px; }
+    }
+    @media (max-width: 767px) {
+      .section-pad { padding: 80px 0; }
+      .container-lux { padding: 0 22px; }
+      .section-title { font-size: clamp(2rem, 7vw, 2.8rem); }
+      .noir-nav-inner { padding: 0 22px; }
+    }
+    @media (max-width: 480px) {
+      .story-stats { grid-template-columns: 1fr; gap: 28px; }
+      .dish-title-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .noir-hero-bg { transform: none !important; }
+      .hero-badge { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRELOADER -->
+  <div class="preloader" id="preloader">
+    <div class="pl-logo">NOIR<span>.</span></div>
+    <div class="pl-line"></div>
+    <div class="pl-sub">The Art of Dining</div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="noir-nav" id="navbar">
+    <div class="noir-nav-inner">
+      <a href="#" class="noir-logo">NOIR<span>.</span></a>
+      <ul class="noir-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#reservation" class="noir-cta desk">Reserve a Table</a>
+      <button class="noir-hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="noir-mobile-menu" id="mobileMenu">
+    <button class="close-m" id="closeMobile" aria-label="Close menu">&times;</button>
+    <a href="#home">Home</a>
+    <a href="#story">Our Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#experience">Experience</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+    <a href="#reservation" style="color: var(--gold);">Reserve a Table</a>
+  </div>
+
+  <!-- HERO -->
+  <header class="noir-hero" id="home">
+    <div class="noir-hero-bg" id="heroBg"></div>
+    <div class="noir-hero-overlay"></div>
+
+    <div class="hero-badge">
+      <span class="badge-star">✦</span>
+      Michelin<br>Recommended
+    </div>
+
+    <div class="container-lux">
+      <div class="noir-hero-content">
+        <span class="noir-hero-tag">An Extraordinary Dining Experience</span>
+        <h1 id="heroTitle">
+          <span class="line"><span>WHERE EVERY</span></span>
+          <span class="line"><span>BITE TELLS</span></span>
+          <span class="line"><span><em>A STORY.</em></span></span>
+        </h1>
+        <p class="noir-hero-sub">
+          Discover a world where extraordinary flavors meet timeless elegance. An unforgettable culinary experience awaits.
+        </p>
+        <div class="noir-hero-btns">
+          <a href="#menu" class="btn-noir btn-noir-gold">Discover Our Menu <i class="bi bi-arrow-right"></i></a>
+          <a href="#reservation" class="btn-noir btn-noir-outline">Reserve Your Table</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-meta">
+      <div class="meta-item"><i class="bi bi-geo-alt"></i> 14 Rue de Rivoli, Paris</div>
+      <div class="meta-item"><i class="bi bi-clock"></i> Dinner 6:30 PM — 11:30 PM</div>
+    </div>
+
+    <div class="scroll-ind">
+      <span>Scroll</span>
+      <div class="bar"></div>
+    </div>
+  </header>
+
+  <!-- PHILOSOPHY -->
+  <section class="section-pad" id="story">
+    <div class="container-lux">
+      <div class="philo-grid">
+        <div class="philo-imgs">
+          <div class="philo-img-main">
+            <img src="./image/2.avif" alt="Chef plating gourmet dish">
+          </div>
+          <div class="philo-img-secondary">
+            <img src="./image/3.avif" alt="Elegant cuisine detail">
+          </div>
+        </div>
+        <div class="philo-content">
+          <span class="eyebrow">Our Philosophy</span>
+          <h2 class="section-title">MORE THAN DINING.<br>IT'S AN <em>Experience.</em></h2>
+          <div class="divider-gold"></div>
+          <p class="section-sub">
+            At NOIR, we believe that a meal is not simply a meal — it is a moment suspended in time. Every dish we create is a meditation on flavor, texture, and heritage, composed with the precision of an artist and the warmth of a host. We source seasonally, cook obsessively, and serve with intention.
+          </p>
+          <p class="section-sub" style="margin-top: 18px;">
+            Each evening at NOIR is a carefully orchestrated symphony — from the first amuse-bouche to the final petit four — designed to linger in memory long after the last bite.
+          </p>
+          <a href="#menu" class="btn-noir btn-noir-gold" style="margin-top: 40px;">Discover Our Story <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE DISHES -->
+  <section class="section-pad bg-ivory-soft" id="menu">
+    <div class="container-lux">
+      <div class="text-center mb-5">
+        <span class="eyebrow no-line">The Menu</span>
+        <h2 class="section-title">Signature <em>Dishes</em></h2>
+        <p class="section-sub mx-auto" style="margin-top: 22px;">Each plate is a study in balance — crafted from the finest seasonal ingredients, presented with quiet confidence.</p>
+      </div>
+
+      <div class="menu-tools">
+        <input type="text" class="menu-search" id="menuSearch" placeholder="Search the menu…" aria-label="Search dishes">
+        <button class="filter-pill active" data-filter="all">All</button>
+        <button class="filter-pill" data-filter="starter">Starters</button>
+        <button class="filter-pill" data-filter="main">Mains</button>
+        <button class="filter-pill" data-filter="dessert">Desserts</button>
+      </div>
+
+      <div class="row g-4" id="dishGrid"></div>
+    </div>
+  </section>
+
+  <!-- STORY / CULINARY -->
+  <section class="section-pad bg-midnight">
+    <div class="container-lux">
+      <div class="story-grid">
+        <div class="story-img">
+          <img src="./image/10.avif" alt="Chef in the kitchen">
+        </div>
+        <div>
+          <span class="eyebrow">Our Culinary Story</span>
+          <h2 class="section-title" style="color: var(--ivory);">CRAFTED WITH PASSION.<br>SERVED WITH <em>Purpose.</em></h2>
+          <div class="divider-gold"></div>
+          <p class="section-sub" style="color: rgba(245,240,232,0.7);">
+            For over a decade, NOIR has quietly redefined what it means to dine. Our kitchen is a place of discipline and devotion — where classical French technique meets contemporary imagination, and where every ingredient is chosen with intention.
+          </p>
+          <div class="story-stats">
+            <div class="story-stat">
+              <div class="num counter" data-target="12">0</div>
+              <div class="lab">Years of Excellence</div>
+            </div>
+            <div class="story-stat">
+              <div class="num counter" data-target="35">0</div>
+              <div class="lab">Signature Dishes</div>
+            </div>
+            <div class="story-stat">
+              <div class="num counter" data-target="20">0</div>
+              <div class="lab">K+ Happy Guests</div>
+            </div>
+            <div class="story-stat">
+              <div class="num counter" data-target="100">0</div>
+              <div class="lab">% Passion for Quality</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section-pad" id="experience">
+    <div class="container-lux">
+      <div class="text-center mb-5">
+        <span class="eyebrow no-line">The Experience</span>
+        <h2 class="section-title">An Evening at <em>NOIR.</em></h2>
+        <p class="section-sub mx-auto" style="margin-top: 22px;">Whether an intimate dinner for two or a celebration of a lifetime, each experience at NOIR is tailored with care.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+          <a href="#reservation" class="exp-card">
+            <img src="./image/2.avif" alt="Fine Dining">
+            <div class="exp-overlay">
+              <span class="exp-number">01</span>
+              <h3 class="exp-name">Fine Dining</h3>
+              <p class="exp-desc">A multi-course journey through the seasons, served in our intimate dining room.</p>
+              <span class="exp-cta">Explore <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <a href="#reservation" class="exp-card">
+            <img src="./image/11.avif" alt="Private Dining">
+            <div class="exp-overlay">
+              <span class="exp-number">02</span>
+              <h3 class="exp-name">Private Dining</h3>
+              <p class="exp-desc">An exclusive room for eight, hidden from the world, with a bespoke tasting menu.</p>
+              <span class="exp-cta">Explore <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <a href="#reservation" class="exp-card">
+            <img src="./image/1.avif" alt="Romantic Dinner">
+            <div class="exp-overlay">
+              <span class="exp-number">03</span>
+              <h3 class="exp-name">Romantic Dinner</h3>
+              <p class="exp-desc">Candlelight, quiet corners, and a wine pairing crafted for two.</p>
+              <span class="exp-cta">Explore <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <a href="#reservation" class="exp-card">
+            <img src="./image/12.avif" alt="Special Celebrations">
+            <div class="exp-overlay">
+              <span class="exp-number">04</span>
+              <h3 class="exp-name">Special Celebrations</h3>
+              <p class="exp-desc">Milestones deserve more than a toast — they deserve an evening at NOIR.</p>
+              <span class="exp-cta">Explore <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHEF'S SPECIAL -->
+  <section class="chef-section">
+    <div class="chef-bg" id="chefBg"></div>
+    <div class="chef-overlay"></div>
+    <div class="container-lux">
+      <div class="chef-content">
+        <span class="eyebrow" style="color: var(--gold);">The Chef's Special</span>
+        <h2>AN ART FORM.<br>A FLAVOR <em>Journey.</em></h2>
+        <p>
+          Our signature dish — an interpretation of the classic French pigeon — is composed of aged breast, confit leg, wild mushroom, and a sauce of black truffle and Madeira. It is a plate that asks you to pause, to breathe, and to taste with intention.
+        </p>
+        <div class="chef-meta">
+          <div class="chef-meta-item">Course<strong>Main</strong></div>
+          <div class="chef-meta-item">Price<strong>$48</strong></div>
+          <div class="chef-meta-item">Pairing<strong>Château Margaux</strong></div>
+        </div>
+        <a href="#menu" class="btn-noir btn-noir-gold">Explore Dish <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMBIENCE -->
+  <section class="section-pad">
+    <div class="container-lux">
+      <div class="text-center mb-5">
+        <span class="eyebrow no-line">The Space</span>
+        <h2 class="section-title">An Atmosphere of <em>Quiet Luxury.</em></h2>
+        <p class="section-sub mx-auto" style="margin-top: 22px;">Every corner of NOIR has been considered — from the marble bar to the linen-draped tables and the soft amber glow of the room.</p>
+      </div>
+      <div class="ambience-grid">
+        <div class="ambience-item tall">
+          <img src="./image/1.avif" alt="Main dining room">
+          <span class="amb-label">Dining Room</span>
+        </div>
+        <div class="ambience-item">
+          <img src="./image/13.avif" alt="Bar area">
+          <span class="amb-label">The Bar</span>
+        </div>
+        <div class="ambience-item">
+          <img src="./image/2.avif" alt="Private room">
+          <span class="amb-label">Private Room</span>
+        </div>
+        <div class="ambience-item span-2">
+          <img src="./image/14.avif" alt="Kitchen theatre">
+          <span class="amb-label">The Kitchen</span>
+        </div>
+        <div class="ambience-item">
+          <img src="./image/15.avif" alt="Terrace at dusk">
+          <span class="amb-label">Terrace</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION -->
+  <section class="reservation-section" id="reservation">
+    <div class="container-lux">
+      <div class="reservation-head">
+        <span class="eyebrow">Reservations</span>
+        <h2 class="section-title">Reserve Your <em style="color: var(--gold);">Table.</em></h2>
+        <p>For an evening at NOIR, we recommend reserving at least 48 hours in advance. We look forward to welcoming you.</p>
+      </div>
+
+      <form class="reservation-form" id="reservationForm" novalidate>
+        <div id="reservationFields">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="res-field" id="rf-name">
+                <label for="resName">Full Name</label>
+                <input type="text" id="resName" placeholder="Your name" autocomplete="name">
+                <div class="err-msg">Please enter your full name.</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="res-field" id="rf-email">
+                <label for="resEmail">Email Address</label>
+                <input type="email" id="resEmail" placeholder="you@example.com" autocomplete="email">
+                <div class="err-msg">Please enter a valid email address.</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="res-field" id="rf-phone">
+                <label for="resPhone">Phone Number</label>
+                <input type="tel" id="resPhone" placeholder="+33 1 23 45 67 89" autocomplete="tel">
+                <div class="err-msg">Please enter a valid phone number.</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="res-field" id="rf-guests">
+                <label for="resGuests">Number of Guests</label>
+                <select id="resGuests">
+                  <option value="">Select guests</option>
+                  <option value="1">1 Guest</option>
+                  <option value="2">2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5">5 Guests</option>
+                  <option value="6">6 Guests</option>
+                  <option value="7">7 Guests</option>
+                  <option value="8">8 Guests</option>
+                  <option value="9">9+ (Private Room)</option>
+                </select>
+                <div class="err-msg">Please select the number of guests.</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="res-field" id="rf-date">
+                <label for="resDate">Reservation Date</label>
+                <input type="date" id="resDate">
+                <div class="err-msg">Please choose a date from today onwards.</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="res-field" id="rf-time">
+                <label for="resTime">Reservation Time</label>
+                <select id="resTime">
+                  <option value="">Select time</option>
+                  <option value="18:30">6:30 PM</option>
+                  <option value="19:00">7:00 PM</option>
+                  <option value="19:30">7:30 PM</option>
+                  <option value="20:00">8:00 PM</option>
+                  <option value="20:30">8:30 PM</option>
+                  <option value="21:00">9:00 PM</option>
+                  <option value="21:30">9:30 PM</option>
+                  <option value="22:00">10:00 PM</option>
+                </select>
+                <div class="err-msg">Please choose a time.</div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="res-field" id="rf-notes">
+                <label for="resNotes">Special Requests <span style="text-transform:none;letter-spacing:0.02em;color:rgba(245,240,232,0.4);font-weight:300;">(optional)</span></label>
+                <textarea id="resNotes" placeholder="Allergies, celebrations, seating preferences…"></textarea>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="res-submit" id="resSubmit">Confirm Reservation</button>
+        </div>
+
+        <div class="res-success" id="resSuccess">
+          <div class="res-success-icon"><i class="bi bi-check-lg"></i></div>
+          <h3>Your Table Awaits.</h3>
+          <p>Thank you, <span id="resSuccessName" style="color: var(--gold);"></span>. Your reservation request has been received. Our maître d' will be in touch shortly to confirm the final details.</p>
+          <div class="res-success-ref" id="resSuccessRef">#NR-000000</div>
+          <button class="btn-noir btn-noir-gold" id="resNewBtn" style="border: 1px solid var(--gold);">Make Another Reservation</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section-pad testi-section">
+    <div class="container-lux">
+      <div class="text-center mb-5">
+        <span class="eyebrow no-line">Guest Voices</span>
+        <h2 class="section-title">Words from <em>Our Guests.</em></h2>
+      </div>
+      <div class="testi-slider" id="testiSlider">
+        <div class="testi-slide active">
+          <div class="testi-quote-mark">"</div>
+          <p class="testi-quote">An evening at NOIR is unlike any other. The attention to detail — from the amuse-bouche to the final pour — is simply extraordinary.</p>
+          <div class="testi-stars">★★★★★</div>
+          <img src="./image/16.avif" alt="Guest" class="testi-avatar" loading="lazy">
+          <div class="testi-name">Amélie Laurent</div>
+          <div class="testi-role">Paris</div>
+        </div>
+        <div class="testi-slide">
+          <div class="testi-quote-mark">"</div>
+          <p class="testi-quote">We celebrated our anniversary here and it was flawless. The private room, the tasting menu, the wine — all perfection. We will return.</p>
+          <div class="testi-stars">★★★★★</div>
+          <img src="./image/17.avif" alt="Guest" class="testi-avatar" loading="lazy">
+          <div class="testi-name">James Whitmore</div>
+          <div class="testi-role">London</div>
+        </div>
+        <div class="testi-slide">
+          <div class="testi-quote-mark">"</div>
+          <p class="testi-quote">As a chef myself, I am rarely impressed. NOIR impressed me. The technique, the restraint, the soul of the food — this is cooking at its highest level.</p>
+          <div class="testi-stars">★★★★★</div>
+          <img src="./image/18.avif" alt="Guest" class="testi-avatar" loading="lazy">
+          <div class="testi-name">Marco Bellini</div>
+          <div class="testi-role">Milan</div>
+        </div>
+        <div class="testi-controls">
+          <button class="testi-btn" id="prevTesti" aria-label="Previous testimonial"><i class="bi bi-arrow-left"></i></button>
+          <button class="testi-btn" id="nextTesti" aria-label="Next testimonial"><i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIAL EVENTS -->
+  <section class="events-section">
+    <div class="container-lux">
+      <div class="text-center">
+        <span class="eyebrow" style="color: var(--gold);">Special Occasions</span>
+        <h2 class="section-title" style="color: var(--ivory);">MAKE EVERY MOMENT<br><em style="color: var(--gold);">Unforgettable.</em></h2>
+      </div>
+      <div class="events-grid">
+        <div class="event-item">
+          <div class="event-icon"><i class="bi bi-balloon"></i></div>
+          <h4 class="event-name">Birthday Celebrations</h4>
+          <p class="event-desc">A bespoke menu and a room that feels like it was made for you.</p>
+        </div>
+        <div class="event-item">
+          <div class="event-icon"><i class="bi bi-heart"></i></div>
+          <h4 class="event-name">Anniversaries</h4>
+          <p class="event-desc">Celebrate love with an evening composed around the two of you.</p>
+        </div>
+        <div class="event-item">
+          <div class="event-icon"><i class="bi bi-briefcase"></i></div>
+          <h4 class="event-name">Corporate Dining</h4>
+          <p class="event-desc">Impress clients and colleagues in our private dining room.</p>
+        </div>
+        <div class="event-item">
+          <div class="event-icon"><i class="bi bi-stars"></i></div>
+          <h4 class="event-name">Private Events</h4>
+          <p class="event-desc">From intimate gatherings to full buyouts — tailored entirely to you.</p>
+        </div>
+      </div>
+      <div class="text-center" style="margin-top: 70px;">
+        <a href="#contact" class="btn-noir btn-noir-gold">Plan Your Event <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="section-pad bg-ivory-soft" id="gallery">
+    <div class="container-lux">
+      <div class="text-center mb-5">
+        <span class="eyebrow no-line">Follow the Table</span>
+        <h2 class="section-title">@NOIR <em>Restaurant</em></h2>
+      </div>
+      <div class="insta-grid">
+        <div class="insta-item"><img src="./image/20.avif" alt="Signature dish" loading="lazy"><div class="insta-overlay"><i class="bi bi-instagram"></i></div></div>
+        <div class="insta-item"><img src="./image/2.avif" alt="Chef at work" loading="lazy"><div class="insta-overlay"><i class="bi bi-instagram"></i></div></div>
+        <div class="insta-item"><img src="./image/1.avif" alt="Dining room" loading="lazy"><div class="insta-overlay"><i class="bi bi-instagram"></i></div></div>
+        <div class="insta-item"><img src="./image/9.avif" alt="Plated dessert" loading="lazy"><div class="insta-overlay"><i class="bi bi-instagram"></i></div></div>
+        <div class="insta-item"><img src="./image/21.avif" alt="Wine pour" loading="lazy"><div class="insta-overlay"><i class="bi bi-instagram"></i></div></div>
+        <div class="insta-item"><img src="./image/19.avif" alt="Celebration" loading="lazy"><div class="insta-overlay"><i class="bi bi-instagram"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="container-lux">
+      <div class="contact-grid">
+        <div>
+          <span class="eyebrow">Find Us</span>
+          <h2 class="section-title mb-4">Location & <em>Contact.</em></h2>
+          <p class="section-sub" style="margin-bottom: 48px;">We look forward to welcoming you to NOIR. For reservations, please use our booking form. For general enquiries, our maître d' is always happy to assist.</p>
+
+          <div class="contact-info-block">
+            <div class="label">Address</div>
+            <div class="value">14 Rue de Rivoli<br>75004 Paris, France</div>
+          </div>
+          <div class="contact-info-block">
+            <div class="label">Reservations</div>
+            <div class="value">+33 1 42 60 00 14<small>Daily, 10:00 AM — 10:00 PM</small></div>
+          </div>
+          <div class="contact-info-block">
+            <div class="label">Email</div>
+            <div class="value">reservations@noir.restaurant</div>
+          </div>
+          <div class="contact-info-block">
+            <div class="label">Opening Hours</div>
+            <div class="value" style="font-size: 1rem;">Tuesday — Sunday<small>Dinner · 6:30 PM — 11:30 PM</small></div>
+          </div>
+        </div>
+        <div>
+          <div class="map-embed"></div>
+          <form class="contact-form" id="contactForm" novalidate style="margin-top: 30px;">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="res-field" id="cf-name" style="margin-bottom: 20px;">
+                  <label for="cName" style="color: var(--gold);">Name</label>
+                  <input type="text" id="cName" placeholder="Your name" style="border-bottom: 1px solid rgba(17,17,17,0.2); color: var(--midnight);">
+                  <div class="err-msg">Please enter your name.</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="res-field" id="cf-email" style="margin-bottom: 20px;">
+                  <label for="cEmail" style="color: var(--gold);">Email</label>
+                  <input type="email" id="cEmail" placeholder="you@example.com" style="border-bottom: 1px solid rgba(17,17,17,0.2); color: var(--midnight);">
+                  <div class="err-msg">Please enter a valid email.</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="res-field" id="cf-msg" style="margin-bottom: 20px;">
+                  <label for="cMsg" style="color: var(--gold);">Message</label>
+                  <textarea id="cMsg" placeholder="How can we help?" style="border-bottom: 1px solid rgba(17,17,17,0.2); color: var(--midnight);"></textarea>
+                  <div class="err-msg">Please write a short message.</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="res-submit" style="background: var(--midnight); color: var(--ivory); border-color: var(--midnight);">Send Message</button>
+              </div>
+              <div class="col-12">
+                <div id="contactFeedback" style="display:none; margin-top: 16px; font-size: 0.85rem; font-weight: 500;"></div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="container-lux">
+      <span class="eyebrow" style="color: var(--gold);">Stay Close</span>
+      <h2 class="section-title">EXPERIENCE SOMETHING<br><em style="color: var(--gold);">Extraordinary.</em></h2>
+      <p>Join our community and discover exclusive dining experiences, seasonal menus, and private events.</p>
+      <form class="newsletter-form" id="newsletterForm" novalidate>
+        <input type="email" id="newsletterEmail" placeholder="Your email address" aria-label="Email address">
+        <button type="submit">Subscribe</button>
+      </form>
+      <div class="newsletter-feedback" id="newsletterFeedback"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="noir-footer">
+    <div class="container-lux">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-logo">NOIR<span>.</span></div>
+          <p class="footer-desc">
+            An extraordinary dining experience in the heart of Paris. A place where every detail is considered, and every guest is remembered.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6 footer">
+          <h6>Navigate</h6>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6 footer">
+          <h6>Menu</h6>
+          <ul class="footer-links">
+            <li><a href="#menu">Starters</a></li>
+            <li><a href="#menu">Mains</a></li>
+            <li><a href="#menu">Desserts</a></li>
+            <li><a href="#menu">Wine Pairing</a></li>
+            <li><a href="#menu">Tasting Menu</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6 footer">
+          <h6>Opening Hours</h6>
+          <div class="footer-hours">
+            <strong>Tuesday — Sunday</strong><br>
+            Dinner · 6:30 PM — 11:30 PM<br><br>
+            <strong>Closed Mondays</strong><br>
+            Private Events Available<br><br>
+            <strong>+33 1 42 60 00 14</strong><br>
+            reservations@noir.restaurant
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 NOIR — The Art of Dining. All rights reserved.</span>
+        <span>Privacy · Terms · Press</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DISH MODAL -->
+  <div class="dish-modal" id="dishModal" aria-hidden="true">
+    <div class="dish-modal-box" role="dialog" aria-modal="true">
+      <div class="dish-modal-img">
+        <img id="dishModalImg" src="" alt="">
+      </div>
+      <div class="dish-modal-body">
+        <button class="dish-modal-close" id="dishModalClose" aria-label="Close">&times;</button>
+        <span class="dish-modal-badge" id="dishModalBadge">Signature Dish</span>
+        <h3 class="dish-modal-name" id="dishModalName">—</h3>
+        <p class="dish-modal-desc" id="dishModalDesc">—</p>
+        <div class="dish-modal-ingredients">
+          <strong>Key Ingredients</strong>
+          <span id="dishModalIngredients">—</span>
+        </div>
+        <div class="dish-modal-footer">
+          <div class="dish-modal-price" id="dishModalPrice"><small>Price</small>—</div>
+          <a href="#reservation" class="btn-noir btn-noir-gold" id="dishModalReserve">Reserve a Table</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BACK TO TOP -->
+  <button class="back-top" id="backTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* ============================================================
+       DATA
+    ============================================================ */
+    const dishes = [
+      {
+        id: 1,
+        name: "Truffle Mushroom Risotto",
+        category: "main",
+        price: 24,
+        desc: "Carnaroli rice, wild mushroom, aged parmesan, black truffle.",
+        ingredients: "Carnaroli rice, wild mushroom, aged parmesan, black truffle, white wine, shallot, thyme.",
+        img: "./image/4.avif"
+      },
+      {
+        id: 2,
+        name: "Grilled Ribeye Steak",
+        category: "main",
+        price: 38,
+        desc: "Dry-aged ribeye, bone marrow butter, confit shallot, red wine jus.",
+        ingredients: "Dry-aged ribeye, bone marrow, shallot, red wine, rosemary, sea salt, black pepper.",
+        img: "./image/5.avif"
+      },
+      {
+        id: 3,
+        name: "Creamy Alfredo Pasta",
+        category: "main",
+        price: 22,
+        desc: "Hand-cut tagliatelle, cream, parmesan, black pepper, chive.",
+        ingredients: "Tagliatelle, cream, aged parmesan, black pepper, chive, butter, garlic.",
+        img: "./image/6.avif"
+      },
+      {
+        id: 4,
+        name: "Atlantic Salmon",
+        category: "main",
+        price: 32,
+        desc: "Pan-seared salmon, fennel, citrus beurre blanc, samphire.",
+        ingredients: "Atlantic salmon, fennel, orange, butter, white wine, samphire, lemon.",
+        img: "./image/7.avif"
+      },
+      {
+        id: 5,
+        name: "Burrata Garden Salad",
+        category: "starter",
+        price: 18,
+        desc: "Creamy burrata, heirloom tomato, basil oil, aged balsamic.",
+        ingredients: "Burrata, heirloom tomato, basil, olive oil, aged balsamic, sea salt, microgreens.",
+        img: "./image/8.avif"
+      },
+      {
+        id: 6,
+        name: "Signature Chocolate Dessert",
+        category: "dessert",
+        price: 16,
+        desc: "70% dark chocolate, salted caramel, gold leaf, vanilla ice cream.",
+        ingredients: "Dark chocolate, cream, butter, caramel, sea salt, vanilla, gold leaf.",
+        img: "./image/9.avif"
+      }
+    ];
+
+    const grid = document.getElementById('dishGrid');
+
+    /* ============================================================
+       RENDER DISHES
+    ============================================================ */
+    function renderDishes(list) {
+      grid.innerHTML = '';
+      if (!list.length) {
+        grid.innerHTML = '<div class="col-12 text-center" style="padding:60px 0;color:var(--text-muted);font-style:italic;">No dishes match your search. Please try another term.</div>';
+        return;
+      }
+      list.forEach(d => {
+        const col = document.createElement('div');
+        col.className = 'col-lg-4 col-md-6';
+        col.innerHTML = `
+          <article class="dish-card">
+            <div class="dish-img-wrap">
+              <span class="dish-badge">${d.category}</span>
+              <img src="${d.img}" alt="${d.name}" loading="lazy">
+            </div>
+            <div class="dish-body">
+              <div class="dish-title-row">
+                <h3 class="dish-name">${d.name}</h3>
+                <span class="dish-price">$${d.price}</span>
+              </div>
+              <p class="dish-desc">${d.desc}</p>
+              <button class="dish-view" data-view="${d.id}">View Details <i class="bi bi-arrow-right"></i></button>
+            </div>
+          </article>`;
+        grid.appendChild(col);
+      });
+
+      grid.querySelectorAll('[data-view]').forEach(b => {
+        b.addEventListener('click', () => openDishModal(Number(b.dataset.view)));
+      });
+    }
+
+    renderDishes(dishes);
+
+    /* ============================================================
+       MENU SEARCH / FILTER
+    ============================================================ */
+    let activeFilter = 'all';
+    let searchTerm = '';
+    function applyFilters() {
+      let list = dishes;
+      if (activeFilter !== 'all') list = list.filter(d => d.category === activeFilter);
+      if (searchTerm) list = list.filter(d => d.name.toLowerCase().includes(searchTerm));
+      renderDishes(list);
+    }
+    document.getElementById('menuSearch').addEventListener('input', e => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      applyFilters();
+    });
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    /* ============================================================
+       DISH MODAL
+    ============================================================ */
+    const dishModal = document.getElementById('dishModal');
+    function openDishModal(id) {
+      const d = dishes.find(x => x.id === id);
+      if (!d) return;
+      document.getElementById('dishModalImg').src = d.img;
+      document.getElementById('dishModalImg').alt = d.name;
+      document.getElementById('dishModalBadge').textContent = d.category + ' · signature';
+      document.getElementById('dishModalName').textContent = d.name;
+      document.getElementById('dishModalDesc').textContent = d.desc;
+      document.getElementById('dishModalIngredients').textContent = d.ingredients;
+      document.getElementById('dishModalPrice').innerHTML = `<small>Price</small>$${d.price}`;
+      dishModal.classList.add('open');
+      dishModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDishModal() {
+      dishModal.classList.remove('open');
+      dishModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('dishModalClose').addEventListener('click', closeDishModal);
+    dishModal.addEventListener('click', e => { if (e.target === dishModal) closeDishModal(); });
+    document.getElementById('dishModalReserve').addEventListener('click', () => {
+      closeDishModal();
+      setTimeout(() => document.getElementById('reservation').scrollIntoView({ behavior: 'smooth' }), 200);
+    });
+
+    /* ============================================================
+       NAVBAR / BACK TO TOP
+    ============================================================ */
+    const navbar = document.getElementById('navbar');
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      navbar.classList.toggle('scrolled', y > 60);
+      backTop.classList.toggle('show', y > 600);
+    });
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* ============================================================
+       MOBILE MENU
+    ============================================================ */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMobile = document.getElementById('closeMobile');
+    function closeMenu() {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+    closeMobile.addEventListener('click', closeMenu);
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+    /* ============================================================
+       TESTIMONIAL SLIDER
+    ============================================================ */
+    const slides = document.querySelectorAll('.testi-slide');
+    let idx = 0, interval;
+    function show(i) {
+      slides.forEach(s => s.classList.remove('active'));
+      slides[i].classList.add('active');
+      idx = i;
+    }
+    function next() { show((idx + 1) % slides.length); }
+    function prev() { show((idx - 1 + slides.length) % slides.length); }
+    document.getElementById('nextTesti').addEventListener('click', () => { next(); reset(); });
+    document.getElementById('prevTesti').addEventListener('click', () => { prev(); reset(); });
+    function reset() { clearInterval(interval); interval = setInterval(next, 7000); }
+    reset();
+
+    /* ============================================================
+       RESERVATION FORM
+    ============================================================ */
+    const reservationForm = document.getElementById('reservationForm');
+    const reservationFields = document.getElementById('reservationFields');
+    const resSuccess = document.getElementById('resSuccess');
+
+    // Set min date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('resDate').setAttribute('min', today);
+
+    function setFieldError(id, hasError) {
+      const field = document.getElementById(id);
+      if (!field) return;
+      field.classList.toggle('error', hasError);
+    }
+
+    function validateReservation() {
+      const name = document.getElementById('resName').value.trim();
+      const email = document.getElementById('resEmail').value.trim();
+      const phone = document.getElementById('resPhone').value.trim();
+      const date = document.getElementById('resDate').value;
+      const time = document.getElementById('resTime').value;
+      const guests = document.getElementById('resGuests').value;
+
+      let ok = true;
+      setFieldError('rf-name', !name); if (!name) ok = false;
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      setFieldError('rf-email', !emailOk); if (!emailOk) ok = false;
+      const phoneOk = phone.replace(/\D/g, '').length >= 7;
+      setFieldError('rf-phone', !phoneOk); if (!phoneOk) ok = false;
+      setFieldError('rf-date', !date); if (!date) ok = false;
+      setFieldError('rf-time', !time); if (!time) ok = false;
+      setFieldError('rf-guests', !guests); if (!guests) ok = false;
+
+      return ok;
+    }
+
+    reservationForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!validateReservation()) {
+        const firstErr = reservationForm.querySelector('.res-field.error');
+        if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      const name = document.getElementById('resName').value.trim();
+      const ref = '#NR-' + Date.now().toString().slice(-6);
+      document.getElementById('resSuccessName').textContent = name.split(' ')[0];
+      document.getElementById('resSuccessRef').textContent = ref;
+      reservationFields.style.display = 'none';
+      resSuccess.classList.add('show');
+      resSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    document.getElementById('resNewBtn').addEventListener('click', () => {
+      reservationForm.reset();
+      reservationFields.style.display = '';
+      resSuccess.classList.remove('show');
+      document.querySelectorAll('.res-field.error').forEach(f => f.classList.remove('error'));
+    });
+
+    /* ============================================================
+       CONTACT FORM
+    ============================================================ */
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      const email = document.getElementById('cEmail').value.trim();
+      const msg = document.getElementById('cMsg').value.trim();
+      const fb = document.getElementById('contactFeedback');
+
+      let ok = true;
+      setFieldError('cf-name', !name); if (!name) ok = false;
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      setFieldError('cf-email', !emailOk); if (!emailOk) ok = false;
+      setFieldError('cf-msg', !msg); if (!msg) ok = false;
+
+      if (!ok) {
+        fb.style.display = 'block';
+        fb.style.color = '#d44';
+        fb.textContent = 'Please fill in all fields correctly.';
+        return;
+      }
+      fb.style.display = 'block';
+      fb.style.color = '#2e7d32';
+      fb.textContent = 'Thank you — your message has been received. We will reply shortly.';
+      this.reset();
+      setTimeout(() => { fb.style.display = 'none'; }, 5000);
+    });
+
+    /* ============================================================
+       NEWSLETTER
+    ============================================================ */
+    document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('newsletterEmail').value.trim();
+      const fb = document.getElementById('newsletterFeedback');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        fb.style.color = '#e57373';
+        fb.textContent = 'Please enter a valid email address.';
+        return;
+      }
+      fb.style.color = 'var(--gold)';
+      fb.textContent = 'Welcome to NOIR. Your first letter arrives soon.';
+      this.reset();
+      setTimeout(() => { fb.textContent = ''; }, 5000);
+    });
+
+    /* ============================================================
+       PRELOADER + HERO ZOOM
+    ============================================================ */
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const hb = document.getElementById('heroBg');
+        if (hb) hb.classList.add('zoomed');
+      }, 250);
+      setTimeout(() => {
+        const pre = document.getElementById('preloader');
+        if (pre) pre.classList.add('hidden');
+      }, 1800);
+    });
+    setTimeout(() => {
+      const pre = document.getElementById('preloader');
+      if (pre && !pre.classList.contains('hidden')) pre.classList.add('hidden');
+    }, 4000);
+    window.addEventListener('pageshow', () => { document.body.style.overflow = ''; });
+
+    /* ============================================================
+       GSAP ANIMATIONS
+    ============================================================ */
+    if (typeof gsap !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Hero text reveal
+      gsap.from('#heroTitle .line span', {
+        y: '110%', duration: 1.2, stagger: 0.14, ease: 'power4.out', delay: 0.9
+      });
+      gsap.from('.noir-hero-tag, .noir-hero-sub, .noir-hero-btns', {
+        opacity: 0, y: 30, duration: 1, stagger: 0.12, ease: 'power3.out', delay: 1.4
+      });
+      gsap.from('.hero-badge', {
+        opacity: 0, scale: 0.8, duration: 1, ease: 'back.out(1.6)', delay: 1.8
+      });
+      gsap.from('.hero-meta .meta-item', {
+        opacity: 0, x: -20, duration: 0.8, stagger: 0.15, ease: 'power3.out', delay: 1.6
+      });
+
+      // Section titles
+      gsap.utils.toArray('.section-title').forEach(el => {
+        gsap.from(el, {
+          scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' },
+          opacity: 0, y: 40, duration: 1, ease: 'power3.out'
+        });
+      });
+
+      // Parallax chef
+      const chefBg = document.getElementById('chefBg');
+      if (chefBg) {
+        gsap.to(chefBg, {
+          y: '18%', ease: 'none',
+          scrollTrigger: {
+            trigger: '.chef-section',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1
+          }
+        });
+      }
+
+      // Counters
+      document.querySelectorAll('.counter').forEach(c => {
+        const target = Number(c.dataset.target);
+        ScrollTrigger.create({
+          trigger: c, start: 'top 88%', once: true,
+          onEnter: () => {
+            gsap.to({ v: 0 }, {
+              v: target, duration: 2, ease: 'power2.out',
+              onUpdate: function() { c.textContent = Math.round(this.targets()[0].v); }
+            });
+          }
+        });
+      });
+
+      // Image clip reveal for philosophy
+      gsap.utils.toArray('.philo-img-main, .philo-img-secondary, .story-img').forEach(el => {
+        gsap.from(el, {
+          scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' },
+          clipPath: 'inset(0 0 100% 0)', duration: 1.4, ease: 'power4.out'
+        });
+      });
+    }
+
+    /* ============================================================
+       MAGNETIC BUTTONS
+    ============================================================ */
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll('.btn-noir, .noir-cta, .res-submit, .testi-btn').forEach(btn => {
+        btn.addEventListener('mousemove', e => {
+          const r = btn.getBoundingClientRect();
+          const x = e.clientX - r.left - r.width / 2;
+          const y = e.clientY - r.top - r.height / 2;
+          gsap.to(btn, { x: x * 0.2, y: y * 0.2, duration: 0.4, ease: 'power2.out' });
+        });
+        btn.addEventListener('mouseleave', () => {
+          gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.4)' });
+        });
+      });
+    }
+
+    /* ============================================================
+       ESC CLOSE
+    ============================================================ */
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (dishModal.classList.contains('open')) closeDishModal();
+        else if (mobileMenu.classList.contains('open')) closeMenu();
+      }
+    });
+  </script>
+</body>
+</html>
